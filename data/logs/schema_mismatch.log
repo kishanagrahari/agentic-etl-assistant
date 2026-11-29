@@ -1,0 +1,4 @@
+2026-11-29 10:00:00 INFO pipeline=customers_daily run_id=demo-002 Starting customer load
+2026-11-29 10:00:01 INFO Expected schema: customer_id INTEGER, age INTEGER
+2026-11-29 10:00:02 ERROR row=14 column=age value='unknown' ValueError: invalid literal for int() with base 10: 'unknown'
+2026-11-29 10:00:02 ERROR pipeline=customers_daily status=FAILED task=transform
