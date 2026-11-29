@@ -1,0 +1,4 @@
+2026-11-29 11:00:00 INFO pipeline=payments_daily run_id=demo-003 Loading payment records
+2026-11-29 11:00:01 ERROR sqlite3.IntegrityError: UNIQUE constraint failed: payments.transaction_id
+2026-11-29 11:00:01 ERROR Found duplicate transaction_id=TXN-101 in input batch
+2026-11-29 11:00:02 ERROR pipeline=payments_daily status=FAILED task=load
