@@ -1,0 +1,4 @@
+2026-11-29 09:00:00 INFO pipeline=orders_daily run_id=demo-001 Starting daily orders ingest
+2026-11-29 09:00:01 INFO source=/data/input/orders_2026_11_29.csv target=orders_staging
+2026-11-29 09:00:01 ERROR pipeline=orders_daily task=extract FileNotFoundError: /data/input/orders_2026_11_29.csv
+2026-11-29 09:00:02 ERROR pipeline=orders_daily status=FAILED task=extract
