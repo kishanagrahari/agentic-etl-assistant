@@ -1,0 +1,51 @@
+ETL TROUBLESHOOTING KNOWLEDGE BASE
+
+ISSUE: FileNotFoundError
+
+Description:
+An ETL pipeline cannot locate an expected input file.
+
+Possible causes:
+- The upstream pipeline did not deliver the file.
+- The filename or date partition is incorrect.
+- The expected storage location is unavailable.
+
+Recommended actions:
+- Verify the expected file path.
+- Check upstream pipeline execution.
+- Confirm storage availability.
+- Retry only after the input file becomes available.
+
+
+ISSUE: SchemaMismatch / ValueError
+
+Description:
+Input data does not match the expected schema.
+
+Possible causes:
+- Numeric columns contain text values.
+- Source schemas changed unexpectedly.
+- Required fields contain invalid values.
+
+Recommended actions:
+- Validate input schemas before transformations.
+- Quarantine records with invalid values.
+- Confirm business rules before converting invalid data to NULL.
+- Monitor data-quality failures.
+
+
+ISSUE: DuplicateKey / IntegrityError
+
+Description:
+An incoming transaction conflicts with a uniqueness constraint.
+
+Possible causes:
+- Duplicate transaction IDs exist within the incoming batch.
+- Previously loaded transactions are reprocessed.
+- Deduplication is missing or incomplete.
+
+Recommended actions:
+- Inspect source batches for duplicate IDs.
+- Quarantine duplicates pending business-rule review.
+- Implement idempotent loading where appropriate.
+- Test any upsert strategy before production deployment.
