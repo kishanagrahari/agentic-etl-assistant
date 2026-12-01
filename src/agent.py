@@ -6,6 +6,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 from src.database_tools import check_transaction_id
+from src.rag_tools import search_knowledge_base
 
 # Load API credentials
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +89,27 @@ TOOLS = [
         },
         "strict": True
     },
+    {
+        "type": "function",
+        "name": "search_knowledge_base",
+        "description": (
+            "Retrieve documented troubleshooting guidance "
+            "for an ETL error, such as ValueError, "
+            "FileNotFoundError, or IntegrityError."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "error_type": {
+                    "type": "string",
+                    "description": "Error type to look up"
+                }
+            },
+            "required": ["error_type"],
+            "additionalProperties": False
+        },
+        "strict": True
+    },
 ]
 
 
@@ -158,6 +180,11 @@ def run_agent(question):
                 elif call.name == "check_transaction_id":
                     result = check_transaction_id(
                         arguments["transaction_id"]
+                    )
+
+                elif call.name == "search_knowledge_base":
+                    result = search_knowledge_base(
+                        arguments["error_type"]
                     )
 
                 else:
