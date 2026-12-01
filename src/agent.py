@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from src.database_tools import check_transaction_id
 
 # Load API credentials
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +66,27 @@ TOOLS = [
             "additionalProperties": False,
         },
         "strict": True,
+    },
+    {
+        "type": "function",
+        "name": "check_transaction_id",
+        "description": (
+            "Check whether a transaction ID already exists "
+            "in the payments SQLite database. "
+            "Use this to investigate potential payment ID conflicts."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "transaction_id": {
+                    "type": "string",
+                    "description": "Payment transaction ID, such as TXN-101"
+                }
+            },
+            "required": ["transaction_id"],
+            "additionalProperties": False
+        },
+        "strict": True
     },
 ]
 
@@ -131,6 +153,11 @@ def run_agent(question):
                 elif call.name == "read_pipeline_log":
                     result = read_pipeline_log(
                         arguments["filename"]
+                    )
+
+                elif call.name == "check_transaction_id":
+                    result = check_transaction_id(
+                        arguments["transaction_id"]
                     )
 
                 else:
